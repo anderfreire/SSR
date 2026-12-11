@@ -113,7 +113,13 @@ def generate_pmf_comparison(out_path: Path) -> None:
     # Typical uncalibrated LLM direct Likert collapse (midpoint/optimistic)
     baseline_pmf = [0.0, 0.0, 25.0, 55.0, 20.0]
 
-    levels = ["1\n(Strong Reject)", "2\n(Unlikely)", "3\n(Neutral)", "4\n(Likely)", "5\n(Strong Adopt)"]
+    levels = [
+        "1\n(Strong Reject)",
+        "2\n(Unlikely)",
+        "3\n(Neutral)",
+        "4\n(Likely)",
+        "5\n(Strong Adopt)",
+    ]
     x = np.arange(len(levels))
     width = 0.36
 
@@ -175,11 +181,114 @@ def generate_pmf_comparison(out_path: Path) -> None:
     plt.close(fig)
 
 
+def generate_wallet_adoption_lines(out_path: Path) -> None:
+    """Two-line trend chart: Real Global Findex 2024 vs SSR-EC across ordered segments."""
+    findex = json.loads(
+        (settings.data_gold_dir / "validation_report_findex2024.json").read_text(encoding="utf-8")
+    )
+    label_map = {
+        "Educ_primaria_o_menos": "Primary\nEdu or Less",
+        "40pct_mas_pobre": "Poorest\n40%",
+        "Jovenes_18_24": "Youth\n(18–24)",
+        "Mujeres": "Women",
+        "Hombres": "Men",
+        "Adultos_25_mas": "Adults\n(25+)",
+        "60pct_mas_rico": "Richest\n60%",
+        "Educ_secundaria_o_mas": "Secondary\nEdu+",
+    }
+
+    ordered = sorted(findex["segments"], key=lambda s: float(s["real_findex_2024_pct"]))
+    labels = [label_map.get(s["segment"], s["segment"]) for s in ordered]
+    real_vals = [float(s["real_findex_2024_pct"]) for s in ordered]
+    ssr_vals = [float(s["ssr_adoption_idx_pct"]) for s in ordered]
+
+    x = np.arange(len(labels))
+    plt.rcParams.update({"font.sans-serif": ["DejaVu Sans"], "axes.edgecolor": "#CBD5E1"})
+    fig, ax = plt.subplots(figsize=(9.5, 4.8), dpi=200)
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#F8FAFC")
+
+    ax.fill_between(x, real_vals, ssr_vals, color="#0284C7", alpha=0.10, zorder=1)
+    ax.plot(
+        x,
+        real_vals,
+        marker="o",
+        markersize=7,
+        linewidth=2.6,
+        color="#0F172A",
+        label="Real Survey: World Bank Global Findex 2024 (%)",
+        zorder=3,
+    )
+    ax.plot(
+        x,
+        ssr_vals,
+        marker="s",
+        markersize=6.5,
+        linewidth=2.4,
+        linestyle="--",
+        color="#0284C7",
+        label="SSR-EC Simulated Adoption Index (%)",
+        zorder=3,
+    )
+
+    for i in range(len(labels)):
+        ax.text(
+            x[i],
+            real_vals[i] + 1.8,
+            f"{real_vals[i]:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=8.2,
+            fontweight="bold",
+            color="#0F172A",
+        )
+        offset_y = -2.2 if ssr_vals[i] <= real_vals[i] else 2.0
+        va_align = "top" if offset_y < 0 else "bottom"
+        ax.text(
+            x[i],
+            ssr_vals[i] + offset_y,
+            f"{ssr_vals[i]:.1f}%",
+            ha="center",
+            va=va_align,
+            fontsize=8.2,
+            fontweight="semibold",
+            color="#0369A1",
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=8.8, color="#0F172A")
+    ax.set_ylim(38, 82)
+    ax.set_ylabel("Digital Wallet / Account Adoption (%)", fontsize=10, color="#334155")
+    ax.set_title(
+        "Case Study — Ecuador Digital Wallet Adoption: Real Findex 2024 vs. SSR-EC",
+        fontsize=11.5,
+        fontweight="bold",
+        color="#0F172A",
+        pad=30,
+        loc="left",
+    )
+    ax.grid(True, linestyle="--", alpha=0.45, color="#CBD5E1")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(
+        loc="lower left",
+        bbox_to_anchor=(0.0, 1.01),
+        ncol=2,
+        frameon=False,
+        fontsize=9,
+    )
+
+    plt.tight_layout()
+    fig.savefig(out_path, dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     assets_dir = settings.project_root / "docs" / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     generate_validation_comparison(assets_dir / "validation_comparison.png")
     generate_pmf_comparison(assets_dir / "ssr_pmf_distribution.png")
+    generate_wallet_adoption_lines(assets_dir / "wallet_adoption_lines.png")
     print("Generated charts in", assets_dir)
 
 

@@ -37,6 +37,14 @@ Los LLMs estándar fallan en investigación de mercados porque pedirles puntajes
   <img src="docs/assets/validation_comparison.png" alt="SSR-EC vs Encuestas Reales de Ecuador" width="92%"/>
 </p>
 
+### Ejemplo Concreto: Adopción de Billeteras Digitales en Ecuador
+
+Para probar **SSR-EC** frente a datos reales de inclusión financiera, simulamos un concepto de billetera digital / cuenta móvil en **8 segmentos demográficos** (`n = 8` personas estratificadas por segmento, `64` en total), inyectando el margen real de ingreso per cápita sobre la Canasta Básica y quejas reales de Google Play Ecuador (*Deuna*, *Peigo*, *Banco Pichincha*). Sin ver nunca los porcentajes reales, la curva simulada sigue de cerca la tendencia del **Global Findex 2024 del Banco Mundial** por ingreso, género, edad y educación (`98.9%` de cercanía en educación primaria o menos, `96.0%` en mujeres, `94.7%` en el 40% más pobre y `94.0%` en el 60% más rico):
+
+<p align="center">
+  <img src="docs/assets/wallet_adoption_lines.png" alt="Adopción de Billeteras Digitales: Global Findex 2024 vs SSR-EC" width="92%"/>
+</p>
+
 <p align="center">
   <img src="docs/assets/ssr_pmf_distribution.png" alt="Distribución Likert SSR-EC vs Colapso al Punto Medio" width="88%"/>
 </p>

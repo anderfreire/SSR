@@ -46,6 +46,14 @@ Standard LLMs fail at market research because direct 1–5 Likert prompts collap
   <img src="docs/assets/validation_comparison.png" alt="SSR-EC vs Real Ecuadorian Surveys" width="92%"/>
 </p>
 
+### Concrete Example: Digital Wallet Adoption in Ecuador
+
+To benchmark **SSR-EC** against real financial behavior, we simulated a digital wallet / mobile financial account concept across **8 demographic segments** (`n = 8` stratified personas per segment, `64` total), injecting each person's real per-capita income margin over the Basic Food Basket and local Play Store complaints (*Deuna*, *Peigo*, *Banco Pichincha*). Without ever seeing survey targets, the simulated adoption curve tracks the **World Bank Global Findex 2024** trend across income, gender, age, and education (`98.9%` match on primary-educated households, `96.0%` on women, `94.7%` on poorest 40%, and `94.0%` on richest 60%):
+
+<p align="center">
+  <img src="docs/assets/wallet_adoption_lines.png" alt="Digital Wallet Adoption: Real Global Findex 2024 vs SSR-EC" width="92%"/>
+</p>
+
 <p align="center">
   <img src="docs/assets/ssr_pmf_distribution.png" alt="Likert PMF Spread vs Midpoint Collapse" width="88%"/>
 </p>
