@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="220" rx="18" fill="url(#bg)"/>
+  <rect x="0" y="214" width="960" height="6" rx="3" fill="url(#accent)"/>
+
+  <!-- Isotipo #12 (Enjambre Agentes EC) -->
+  <g transform="translate(56, 46) scale(2.0)">
+    <rect width="64" height="64" rx="15" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <line x1="32" y1="32" x2="49" y2="32" stroke="#475569" stroke-width="2.5"/>
+    <line x1="32" y1="32" x2="40.5" y2="46.72" stroke="#475569" stroke-width="2.5"/>
+    <line x1="32" y1="32" x2="23.5" y2="46.72" stroke="#475569" stroke-width="2.5"/>
+    <line x1="32" y1="32" x2="15" y2="32" stroke="#475569" stroke-width="2.5"/>
+    <line x1="32" y1="32" x2="23.5" y2="17.28" stroke="#475569" stroke-width="2.5"/>
+    <line x1="32" y1="32" x2="40.5" y2="17.28" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="49" cy="32" r="4" fill="#38BDF8"/>
+    <circle cx="40.5" cy="46.72" r="4" fill="#F8FAFC"/>
+    <circle cx="23.5" cy="46.72" r="4" fill="#38BDF8"/>
+    <circle cx="15" cy="32" r="4" fill="#F8FAFC"/>
+    <circle cx="23.5" cy="17.28" r="4" fill="#38BDF8"/>
+    <circle cx="40.5" cy="17.28" r="4" fill="#F8FAFC"/>
+    <circle cx="32" cy="32" r="6" fill="#FACC15"/>
+  </g>
+
+  <text x="224" y="102" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" fill="#F8FAFC" letter-spacing="-1">SSR-EC</text>
+  <text x="224" y="142" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="21" font-weight="500" fill="#94A3B8">Synthetic Market Simulation Engine for Ecuador</text>
+  <text x="224" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="500" fill="#38BDF8">Polars · DuckDB · Parquet · Semantic Similarity Rating (arXiv:2510.08338)</text>
+</svg>

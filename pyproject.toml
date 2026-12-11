@@ -54,3 +54,6 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+    "integration: data quality gates requiring local raw/silver datasets",
+]
