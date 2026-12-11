@@ -58,8 +58,9 @@ Cuando el usuario abra un chat nuevo e introduzca **una fuente de datos nueva**,
 3. **Análisis de Impacto (¿Qué puede romper?):**
    - Identificar qué módulos (`etl/`, `sampling/`, `simulation/`, `ssr/`) y contratos de datos se tocan.
    - Regla de aislamiento: **nunca acoplar llamadas LLM al núcleo `ssr/`** ni relajar los *Data Quality Gates* existentes (`∑fexp`, match DPA `≥98%`, `TVD < 0.08`).
+   - **Invariantes matemáticos y estadísticos:** Si el cambio introduce métricas, ponderaciones o transformaciones (ej. Score NSE, nuevos pesos muestrales, normalización o distancia), verificar explícitamente propiedades matemáticas: conservación de masa ($\sum p_k = 1.0$, $0 \le p_k \le 1$), monotonicidad esperada, ausencia de `NaN`/`inf` ante divisiones por cero o muestras vacías, y estabilidad de cuantiles ponderados.
 4. **Dictamen Técnico Previo (Antes de tocar código):**
    - Entregar al usuario un resumen breve con: **(a) Veredicto** (*Integrar / Diferir / Descartar*), **(b) Cómo entra sin romper nada** (esquema o módulo exacto) y **(c) Qué tests/gates nuevos se requieren**. Esperar confirmación antes de implementar.
 5. **Integración Segura y Compuerta de Regresión:**
-   - Implementar con pruebas deterministas en `tests/`, validar `ruff`, `mypy --strict` y `pytest`.
-   - Si el cambio toca prompts, RAG o anclas, **re-evaluar offline sobre caché** (`scripts/calibrate_ssr.py`) para comprobar que las métricas contra *Ground Truth* no se degradan.
+   - Implementar con pruebas deterministas en `tests/` (incluyendo tests de propiedades matemáticas y casos borde para cualquier fórmula nueva), validar `ruff`, `mypy --strict` y `pytest`.
+   - Si el cambio toca prompts, RAG, anclas o ponderaciones, **re-evaluar offline sobre caché** (`scripts/calibrate_ssr.py`) verificando que la **correlación de Pearson ($r$)**, la **Distancia de Wasserstein-1** y la **entropía/dispersión Likert** contra *Ground Truth* no se degradan.
