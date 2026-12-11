@@ -42,6 +42,24 @@ Construir un motor de simulación de mercado sintético para Ecuador basado en l
 ## 6. Estado Actual del Repositorio
 - **Etapa:** **MVP v1.0 completado y validado.**
   - Capa `Bronze` (`data/raw/`, ~2.4 GB), Capa `Silver` (`dim_canton`, `enemdu_personas`, `fricciones_ec`), Capa `Gold` (`dim_canton_metrics`, `gold_personas`, `ssr_ec.duckdb`) y *Data Quality Gates* funcionando.
-  - Núcleo SSR alineado a `pymc-labs/semantic-similarity-rating`, muestreador `fexp` con TVD, cliente Groq/Gemini con retry `429` y caché Parquet, CLI Typer y `12/12` tests unitarios pasando (`ruff` + `mypy strict` limpios).
-  - Validación empírica contra **Global Findex 2024 (Ecuador)**: **`r = 0.6315`** across 8 segmentos (`data/gold/validation_report_findex2024.json`).
-- **Próximo hito:** Calibración offline `(temperature, epsilon)` sobre respuestas cacheadas (0 tokens) y expansión gradual a Fase 2 (Censo 2022 completo) y Fase 3 (B2B).
+  - Núcleo SSR alineado a `pymc-labs/semantic-similarity-rating`, muestreador `fexp` con TVD, cliente Groq/Gemini con retry `429/503` y caché Parquet, CLI Typer y `12/12` tests unitarios pasando (`ruff` + `mypy strict` limpios, `0` warnings).
+  - Validación empírica (`T=0.50, epsilon=0.01`): **`91.0%` de cercanía promedio** en 12 segmentos de 3 encuestas reales (`r = 0.6450` en Global Findex 2024; `99.9%` en internet rural ENEMDU-TIC 2025).
+- **Próximo hito:** Expansión gradual a Fase 2 (Censo 2022 completo, Score NSE, capa Live de precios) y Fase 3 (B2B).
+
+## 7. Protocolo de Ingreso de Nuevas Fuentes, Ideas o Cambios (Nuevo Chat)
+Cuando el usuario abra un chat nuevo e introduzca **una fuente de datos nueva**, **información de negocio** o **una idea/feature**, el agente tiene **PROHIBIDO** codificar o modificar el pipeline de inmediato. Debe ejecutar primero este protocolo de 5 pasos:
+
+1. **Filtro de Alcance y Redundancia (Anti-Overengineering):**
+   - Evaluar si aporta señal nueva real o si duplica fuentes ya existentes en `docs/DATA_CATALOG.md` (ej. `ENEMDU`, `Censo 2022`, `SRI`, `BCE`).
+   - Clasificar si pertenece a **Fase 1 (core)**, **Fase 2 (granularidad/B2C)** o **Fase 3 (B2B)**. Si está fuera de dominio o rompe el enfoque, proponer **diferirlo o descartarlo** sin rodeos.
+2. **Auditoría *Profile-First* (si es fuente de datos):**
+   - Inspeccionar primero formato, encoding, delimitadores, decimales, centinelas, llaves DPA (`canton_id`) y cobertura real.
+   - Definir si entra como **Batch (`Bronze -> Silver -> Gold`)** o **Live (consulta bajo demanda)**.
+3. **Análisis de Impacto (¿Qué puede romper?):**
+   - Identificar qué módulos (`etl/`, `sampling/`, `simulation/`, `ssr/`) y contratos de datos se tocan.
+   - Regla de aislamiento: **nunca acoplar llamadas LLM al núcleo `ssr/`** ni relajar los *Data Quality Gates* existentes (`∑fexp`, match DPA `≥98%`, `TVD < 0.08`).
+4. **Dictamen Técnico Previo (Antes de tocar código):**
+   - Entregar al usuario un resumen breve con: **(a) Veredicto** (*Integrar / Diferir / Descartar*), **(b) Cómo entra sin romper nada** (esquema o módulo exacto) y **(c) Qué tests/gates nuevos se requieren**. Esperar confirmación antes de implementar.
+5. **Integración Segura y Compuerta de Regresión:**
+   - Implementar con pruebas deterministas en `tests/`, validar `ruff`, `mypy --strict` y `pytest`.
+   - Si el cambio toca prompts, RAG o anclas, **re-evaluar offline sobre caché** (`scripts/calibrate_ssr.py`) para comprobar que las métricas contra *Ground Truth* no se degradan.
