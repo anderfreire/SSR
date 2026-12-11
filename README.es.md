@@ -18,6 +18,12 @@
 
 ---
 
+## Qué hace el proyecto
+
+**SSR-EC** emula encuestas reales de mercado ejecutando agentes sintéticos alimentados por microdatos socioeconómicos masivos de Ecuador (ingresos reales, costo de canasta básica, activos vehiculares, remesas y quejas locales), evitando las respuestas genéricas de un LLM estándar.
+
+---
+
 ## Resultados Clave
 
 Los LLMs estándar fallan en investigación de mercados porque pedirles puntajes del 1 al 5 genera sesgo de cortesía (`3–4`) e ignora la restricción real de bolsillo. **SSR-EC** adapta la metodología **SSR (*Semantic Similarity Rating*)** de Colgate-Palmolive y PyMC Labs (`arXiv:2510.08338`) a microdatos oficiales de Ecuador:

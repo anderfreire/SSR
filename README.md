@@ -16,6 +16,7 @@
   </p>
 
   <p>
+    <a href="#overview">Overview</a> •
     <a href="#key-results">Key Results</a> •
     <a href="#how-it-works">How It Works</a> •
     <a href="#architecture--data-scale">Architecture & Data Scale</a> •
@@ -23,6 +24,12 @@
     <a href="#quickstart">Quickstart</a>
   </p>
 </div>
+
+---
+
+## Overview
+
+**SSR-EC** emulates real-world market and consumer surveys by running thousands of synthetic, demographically grounded agents—each built from official Ecuadorian microdata (income, household basket costs, vehicle assets, remittances, and real local app complaints)—instead of relying on generic LLM guesses.
 
 ---
 
@@ -113,7 +120,7 @@ ssr-ec/
 
 ## Security & Data Hygiene
 
-- **No PII & Strict Secret Isolation:** Only anonymized public microdata is processed; API keys (`GROQ_API_KEY`, `GEMINI_API_KEY`) live exclusively in `.env` (gitignored alongside `data/` and `.venv/`).
+- **No PII:** Only anonymized public microdata is processed; LLM provider credentials are injected at runtime via environment variables.
 - **CI/CD Enforced:** GitHub Actions runs `ruff check`, `ruff format --check`, `mypy --strict`, and `pytest` (`0` warnings) on every push.
 
 ---
